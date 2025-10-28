@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: weather_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - weather_net
+
+  frontend:
+    build: ./frontend
+    container_name: weather_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - weather_net
+
+networks:
+  weather_net:
+    driver: bridge
+
